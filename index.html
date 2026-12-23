@@ -16,20 +16,20 @@
   --ink:#3a2620; --muted:#6b5348; --line:#ebe1d6; --frame:#f2ece2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--frame)}
+html{background:#fffcf7}
 body{
   font-family:"Switzer",system-ui,sans-serif;color:var(--ink);
-  -webkit-font-smoothing:antialiased;padding:10px;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
 }
 .page{
-  background:#fffcf7;min-height:calc(100vh - 20px);
+  background:#fffcf7;height:100vh;overflow:hidden;
   display:grid;grid-template-columns:345px 1fr;column-gap:0;position:relative;
 }
 .location{position:absolute;top:28px;right:34px;font-size:12px;color:var(--muted)}
 
 /* sidebar */
 .sidebar{
-  position:sticky;top:10px;height:calc(100vh - 20px);
+  height:100vh;overflow:hidden;
   padding:72px 34px 32px 33px;display:flex;flex-direction:column;
 }
 .name{position:relative;font-family:"Instrument Serif",Georgia,serif;font-weight:400;
@@ -66,7 +66,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
 .circ svg{display:block;width:100%;height:100%;overflow:visible}
 
 /* work grid */
-.work{padding:70px 36px 40px 44px}
+.work{position:relative;height:100vh;overflow-y:auto;padding:70px 36px 40px 44px}
 .grid{display:grid;grid-template-columns:456fr 395fr;grid-template-rows:355px 218px auto;gap:12px}
 .card{position:relative;overflow:hidden;background:var(--blush);display:block;color:#fff;text-decoration:none}
 .card.tall{grid-column:2;grid-row:1 / span 2}
@@ -86,11 +86,11 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 
 @media (max-width:900px){
-  .page{grid-template-columns:1fr}
-  .sidebar{position:static;height:auto;padding:56px 24px 24px 36px}
+  .page{grid-template-columns:1fr;height:auto;overflow:visible}
+  .sidebar{height:auto;padding:56px 24px 24px 36px}
   .nav,hr,.blurb{max-width:none}
   .cluster{margin-top:56px}
-  .work{padding:24px 16px 32px}
+  .work{height:auto;overflow:visible;padding:24px 16px 32px}
   .grid{grid-template-columns:1fr;grid-template-rows:none}
   .card,.card.tall,.card.wide{grid-column:auto;grid-row:auto;aspect-ratio:16/10}
   .card .meta{opacity:1;transform:none}
@@ -104,7 +104,6 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
 </head>
 <body>
 <div class="page">
-  <span class="location">London, ON</span>
 
   <aside class="sidebar">
     <h1 class="name"><span class="mark" aria-hidden="true"></span>Mila Scholz</h1>
@@ -135,6 +134,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
   </aside>
 
   <main class="work" id="work">
+    <span class="location">London, ON</span>
     <div class="grid">
       <a class="card" href="https://nosh-project.notion.site/nosh-4131ef3a2cc3811c9663c45968045eae" target="_blank" rel="noopener">
         <img src="https://milascholz.github.io/portfolio/images/nosh-poster.jpg" alt="Nosh snack container">
