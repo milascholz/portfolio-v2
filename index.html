@@ -182,16 +182,16 @@ const COMBOS=[
 //turns a combo into a list of ellipses in a 100x100 box centred on 0,0
 function rings(combo){
   let cx=0,cy=0;const out=[];
-  combo.forEach(([col,f,dx=0,dy=0])=>{cx+=dx*100;cy+=dy*100;out.push({col,r:50*f,cx,cy});});
+  combo.forEach(([col,f,dx=0,dy=0])=>{out.push({col,r:50*f,cx,cy});});
   return out;
 }
 
-//builds a nested circle as an inline svg
+//builds a nested square as an inline svg
 function circleEl(combo,size,squash=1,rot=0){
   const wrap=document.createElement("i");
   wrap.className="circ";
   wrap.style.width=wrap.style.height=size+"px";
-  const ell=rings(combo).map(e=>`<ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.r}" ry="${e.r*squash}" fill="${C[e.col]}"/>`).join("");
+  const ell=rings(combo).map(e=>`<rect x="${e.cx-e.r}" y="${e.cy-e.r}" width="${e.r*2}" height="${e.r*2}" fill="${C[e.col]}"/>`).join("");
   wrap.innerHTML=`<svg viewBox="-50 -50 100 100"><g transform="rotate(${rot})">${ell}</g></svg>`;
   return wrap;
 }
@@ -199,7 +199,7 @@ function circleEl(combo,size,squash=1,rot=0){
 //name mark
 const mark=document.querySelector(".mark");
 [[COMBOS[7],11,11,0],[COMBOS[3],15,0,13]].forEach(([c,s,x,y])=>{
-  const el=circleEl(c,s,.92,-12);el.style.left=x+"px";el.style.top=y+"px";mark.appendChild(el);
+  const el=circleEl(c,s);el.style.left=x+"px";el.style.top=y+"px";mark.appendChild(el);
 });
 
 //bottom-left cluster [combo index, size, x, y]
@@ -210,7 +210,7 @@ const CLUSTER=[
 ];
 const cluster=document.querySelector(".cluster");
 CLUSTER.forEach(([ci,s,x,y],i)=>{
-  const el=circleEl(COMBOS[ci],s,.9+Math.random()*.1,Math.random()*40-20);
+  const el=circleEl(COMBOS[ci],s);
   el.style.left=x+"px";el.style.top=y+"px";
   el.style.animationDelay=(CLUSTER.length-i)*55+"ms";
   cluster.appendChild(el);
@@ -228,7 +228,7 @@ document.querySelectorAll(".card[data-video]").forEach(card=>{
   card.addEventListener("mouseleave",()=>{if(v){v.pause();card.classList.remove("playing");}});
 });
 
-//circle confetti on click
+//square confetti on click
 const cv=document.getElementById("confetti"),ctx=cv.getContext("2d");
 let parts=[],running=false,dpr=1;
 function resize(){dpr=window.devicePixelRatio||1;cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
@@ -259,8 +259,7 @@ function tick(){
     ctx.globalAlpha=Math.min(1,(p.max-p.life)/20);
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
     const k=p.s/100;
-    for(const e of p.c){ctx.fillStyle=C[e.col];ctx.beginPath();
-      ctx.ellipse(e.cx*k,e.cy*k,e.r*k,e.r*k*p.sq,0,0,Math.PI*2);ctx.fill();}
+    for(const e of p.c){ctx.fillStyle=C[e.col];ctx.fillRect((e.cx-e.r)*k,(e.cy-e.r)*k,e.r*2*k,e.r*2*k);}
     ctx.restore();
   }
   ctx.globalAlpha=1;
