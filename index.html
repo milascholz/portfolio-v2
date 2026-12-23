@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mila Scholz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --lime:#c8d066; --green:#7fa65f; --magenta:#c45f8c; --rose:#e083ab;
+  --blush:#efcdcb; --brown:#4f2f26; --cocoa:#6b4c3b; --cream:#fbf7ef;
+  --ink:#3a2620; --muted:#6b5348; --line:#ebe1d6; --frame:#f2ece2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--frame)}
+body{
+  font-family:"Switzer",system-ui,sans-serif;color:var(--ink);
+  -webkit-font-smoothing:antialiased;padding:10px;min-height:100vh;
+}
+.page{
+  background:#fffcf7;min-height:calc(100vh - 20px);
+  display:grid;grid-template-columns:345px 1fr;column-gap:0;position:relative;
+}
+.location{position:absolute;top:28px;right:34px;font-size:12px;color:var(--muted)}
+
+/* sidebar */
+.sidebar{
+  position:sticky;top:10px;height:calc(100vh - 20px);
+  padding:72px 34px 32px 33px;display:flex;flex-direction:column;
+}
+.name{position:relative;font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+  font-size:38px;line-height:1;letter-spacing:-.01em;margin-bottom:16px}
+.name .mark{position:absolute;left:-21px;top:-18px;width:24px;height:30px}
+.name .mark i{position:absolute;display:block}
+.tagline{font-size:14px;margin-bottom:10px}
+.blurb{font-size:13px;line-height:1.5;color:var(--muted);max-width:268px}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
+
+.nav{list-style:none;max-width:268px}
+.nav a{display:flex;justify-content:space-between;align-items:center;
+  padding:7px 0;font-size:13px;color:var(--ink);text-decoration:none}
+.nav a .num{margin-right:8px}
+.nav a .arrow{transition:transform .2s ease}
+.nav a:hover .arrow{transform:translateX(3px)}
+.nav a:hover .label{text-decoration:underline;text-underline-offset:3px}
+
+.icons{display:flex;gap:8px;margin-top:22px}
+.icon-btn{width:38px;height:38px;border:1px solid #dccdbf;border-radius:999px;
+  display:grid;place-items:center;color:var(--ink);background:transparent;
+  transition:background .15s,border-color .15s,transform .15s}
+.icon-btn svg{width:16px;height:16px}
+.icon-btn:hover{background:var(--brown);border-color:var(--brown);color:var(--cream);transform:translateY(-1px)}
+.icon-btn:focus-visible,.nav a:focus-visible,.card:focus-visible{outline:2px solid var(--magenta);outline-offset:3px}
+
+.cluster{position:relative;width:170px;height:170px;margin-top:auto}
+.cluster i{position:absolute;display:block;opacity:0;transform:translateY(-40px)}
+.cluster.go i{animation:drop .6s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes drop{to{opacity:1;transform:none}}
+
+/* nested circles */
+.circ{position:absolute;display:block}
+.circ svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* work grid */
+.work{padding:70px 36px 40px 44px}
+.grid{display:grid;grid-template-columns:456fr 395fr;grid-template-rows:355px 218px auto;gap:12px}
+.card{position:relative;overflow:hidden;background:var(--blush);display:block;color:#fff;text-decoration:none}
+.card.tall{grid-column:2;grid-row:1 / span 2}
+.card.wide{grid-column:1 / span 2;aspect-ratio:40/13}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .3s}
+.card video{opacity:0}
+.card.playing video{opacity:1}
+.card.tall video{inset:-12% 0;height:124%}
+.card:hover img,.card:hover video{transform:scale(1.025)}
+.card .meta{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;
+  background:linear-gradient(to top,rgba(58,38,32,.6),transparent);
+  opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.card:hover .meta,.card:focus-visible .meta{opacity:1;transform:none}
+.meta h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px;line-height:1.1}
+.meta p{font-size:12px;opacity:.9;margin-top:3px}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+@media (max-width:900px){
+  .page{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;padding:56px 24px 24px 36px}
+  .nav,hr,.blurb{max-width:none}
+  .cluster{margin-top:56px}
+  .work{padding:24px 16px 32px}
+  .grid{grid-template-columns:1fr;grid-template-rows:none}
+  .card,.card.tall,.card.wide{grid-column:auto;grid-row:auto;aspect-ratio:16/10}
+  .card .meta{opacity:1;transform:none}
+  .location{top:20px;right:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cluster i{opacity:1;transform:none}
+  .cluster.go i{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <span class="location">London, ON</span>
+
+  <aside class="sidebar">
+    <h1 class="name"><span class="mark" aria-hidden="true"></span>Mila Scholz</h1>
+    <p class="tagline">Product designer who builds the thing</p>
+    <p class="blurb">Mechatronics + AI engineering at Western. I design across web, product and brand, and I like it best when the hardware works too.</p>
+    <hr>
+    <nav>
+      <ul class="nav">
+        <li><a href="#work"><span><span class="num">01.</span><span class="label">Work</span></span><span class="arrow">→</span></a></li>
+        <li><a href="https://milascholz.github.io/portfolio/fun/"><span><span class="num">02.</span><span class="label">Play</span></span><span class="arrow">→</span></a></li>
+        <li><a href="https://milascholz.github.io/portfolio/about/"><span><span class="num">03.</span><span class="label">About me</span></span><span class="arrow">→</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="icons">
+      <a class="icon-btn" href="mailto:mscholz5@uwo.ca" aria-label="Email" title="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+      </a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/mila-scholz-a4094730b/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
+      </a>
+      <a class="icon-btn" href="https://milascholz.github.io/portfolio/files/mila-scholz-resume.pdf" target="_blank" rel="noopener" aria-label="Resume" title="Resume">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+      </a>
+    </div>
+
+    <div class="cluster" aria-hidden="true"></div>
+  </aside>
+
+  <main class="work" id="work">
+    <div class="grid">
+      <a class="card" href="https://nosh-project.notion.site/nosh-4131ef3a2cc3811c9663c45968045eae" target="_blank" rel="noopener">
+        <img src="https://milascholz.github.io/portfolio/images/nosh-poster.jpg" alt="Nosh snack container">
+        <div class="meta"><h3>Nosh</h3><p>1st in Visual &amp; Brand Design, FIG Makeathon</p></div>
+      </a>
+      <a class="card tall" href="https://milascholz.github.io/portfolio/projects/humanoid-robot-arm-assembly/" data-video="https://milascholz.github.io/portfolio/videos/humanoid-robot-arm-assembly.mp4">
+        <img src="https://milascholz.github.io/portfolio/images/humanoid-robot-arm-poster.jpg" alt="Humanoid robot arm assembly" style="object-position:55% 50%;inset:-12% 0;height:124%">
+        <div class="meta"><h3>Humanoid Robot Arms</h3><p>Arms for a humanoid AI teaching assistant robot</p></div>
+      </a>
+      <a class="card" href="https://milascholz.github.io/portfolio/projects/slouchy/">
+        <img src="https://milascholz.github.io/portfolio/images/slouchy-poster.jpg" alt="Slouchy posture app">
+        <div class="meta"><h3>Slouchy</h3><p>2nd place, Cornell UX Designathon</p></div>
+      </a>
+      <a class="card wide" href="https://milascholz.github.io/portfolio/projects/discify/" data-video="https://milascholz.github.io/portfolio/videos/discify-showcase.mp4">
+        <img src="https://milascholz.github.io/portfolio/images/discify-poster.jpg" alt="Discify Spotify extension">
+        <div class="meta"><h3>Discify</h3><p>Spotify extension that gamifies album listens</p></div>
+      </a>
+    </div>
+  </main>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+//palette pulled from the retro circle prints
+const C={lime:"#c8d066",green:"#7fa65f",magenta:"#c45f8c",rose:"#e083ab",blush:"#efcdcb",
+  brown:"#4f2f26",cocoa:"#6b4c3b",cream:"#fbf7ef"};
+
+//each combo: rings from outside in as [colour, size fraction, x shift, y shift]
+//shifts nudge a ring off-centre inside its parent, like the printed ones
+const COMBOS=[
+  [["lime",1],["blush",.76,0,-.08],["green",.4,.02,.06],["cream",.14]],
+  [["lime",1],["magenta",.78,.02,-.04],["rose",.5],["green",.18]],
+  [["magenta",1],["lime",.8],["green",.34,-.02,-.04]],
+  [["brown",1],["blush",.78,0,-.07],["lime",.34,.12,.12],["green",.12]],
+  [["lime",1],["blush",.72],["brown",.6],["green",.16]],
+  [["blush",1],["brown",.6,.02,0],["green",.14]],
+  [["magenta",1],["green",.78],["brown",.62],["magenta",.14]],
+  [["lime",1],["magenta",.74,0,-.03],["green",.2]],
+  [["rose",1]],
+  [["lime",1]],
+  [["cocoa",1],["rose",.4]],
+];
+
+//turns a combo into a list of ellipses in a 100x100 box centred on 0,0
+function rings(combo){
+  let cx=0,cy=0;const out=[];
+  combo.forEach(([col,f,dx=0,dy=0])=>{cx+=dx*100;cy+=dy*100;out.push({col,r:50*f,cx,cy});});
+  return out;
+}
+
+//builds a nested circle as an inline svg
+function circleEl(combo,size,squash=1,rot=0){
+  const wrap=document.createElement("i");
+  wrap.className="circ";
+  wrap.style.width=wrap.style.height=size+"px";
+  const ell=rings(combo).map(e=>`<ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.r}" ry="${e.r*squash}" fill="${C[e.col]}"/>`).join("");
+  wrap.innerHTML=`<svg viewBox="-50 -50 100 100"><g transform="rotate(${rot})">${ell}</g></svg>`;
+  return wrap;
+}
+
+//name mark
+const mark=document.querySelector(".mark");
+[[COMBOS[7],11,11,0],[COMBOS[3],15,0,13]].forEach(([c,s,x,y])=>{
+  const el=circleEl(c,s,.92,-12);el.style.left=x+"px";el.style.top=y+"px";mark.appendChild(el);
+});
+
+//bottom-left cluster [combo index, size, x, y]
+const CLUSTER=[
+  [8,9,22,0],[1,22,28,30],[9,9,4,46],[0,24,8,66],[8,8,56,84],
+  [5,24,0,100],[4,22,30,104],[2,22,62,108],[10,9,16,126],[8,10,140,118],
+  [6,24,6,138],[9,9,34,144],[3,24,46,136],[7,22,100,138],[0,9,90,156]
+];
+const cluster=document.querySelector(".cluster");
+CLUSTER.forEach(([ci,s,x,y],i)=>{
+  const el=circleEl(COMBOS[ci],s,.9+Math.random()*.1,Math.random()*40-20);
+  el.style.left=x+"px";el.style.top=y+"px";
+  el.style.animationDelay=(CLUSTER.length-i)*55+"ms";
+  cluster.appendChild(el);
+});
+requestAnimationFrame(()=>cluster.classList.add("go"));
+
+//hover to play project videos
+document.querySelectorAll(".card[data-video]").forEach(card=>{
+  let v;
+  card.addEventListener("mouseenter",()=>{
+    if(!v){v=document.createElement("video");v.src=card.dataset.video;v.muted=true;v.loop=true;v.playsInline=true;
+      card.insertBefore(v,card.querySelector(".meta"));}
+    v.play().then(()=>card.classList.add("playing")).catch(()=>{});
+  });
+  card.addEventListener("mouseleave",()=>{if(v){v.pause();card.classList.remove("playing");}});
+});
+
+//circle confetti on click
+const cv=document.getElementById("confetti"),ctx=cv.getContext("2d");
+let parts=[],running=false,dpr=1;
+function resize(){dpr=window.devicePixelRatio||1;cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+  cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";}
+resize();addEventListener("resize",resize);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+addEventListener("pointerdown",e=>{
+  if(reduced)return;
+  const n=18+Math.floor(Math.random()*8);
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,sp=3+Math.random()*7;
+    parts.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3.5,
+      r:Math.random()*Math.PI,vr:(Math.random()-.5)*.2,
+      s:8+Math.random()*14,sq:.85+Math.random()*.15,
+      c:rings(COMBOS[Math.floor(Math.random()*COMBOS.length)]),
+      life:0,max:60+Math.random()*40});
+  }
+  if(!running){running=true;requestAnimationFrame(tick);}
+});
+
+function tick(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life<p.max&&p.y<innerHeight+40);
+  for(const p of parts){
+    p.life++;p.vx*=.97;p.vy=p.vy*.97+.32;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    ctx.globalAlpha=Math.min(1,(p.max-p.life)/20);
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+    const k=p.s/100;
+    for(const e of p.c){ctx.fillStyle=C[e.col];ctx.beginPath();
+      ctx.ellipse(e.cx*k,e.cy*k,e.r*k,e.r*k*p.sq,0,0,Math.PI*2);ctx.fill();}
+    ctx.restore();
+  }
+  ctx.globalAlpha=1;
+  if(parts.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,innerWidth,innerHeight);}
+}
+</script>
+</body>
+</html>
