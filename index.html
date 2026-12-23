@@ -4,10 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mila Scholz</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
 <style>
 
 :root{
@@ -18,7 +14,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#fffcf7}
 body{
-  font-family:"Switzer",system-ui,sans-serif;color:var(--ink);
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);letter-spacing:-.06em;
   -webkit-font-smoothing:antialiased;
 }
 .page{
@@ -29,21 +25,19 @@ body{
 
 /* sidebar */
 .sidebar{
-  height:100vh;overflow:hidden;
-  padding:72px 34px 32px 33px;display:flex;flex-direction:column;
+  position:relative;height:100vh;overflow:hidden;
+  padding:72px 34px 32px 52px;display:flex;flex-direction:column;
 }
-.name{position:relative;font-family:"Instrument Serif",Georgia,serif;font-weight:400;
-  font-size:38px;line-height:1;letter-spacing:-.01em;margin-bottom:16px}
-.name .mark{position:absolute;left:-21px;top:-18px;width:24px;height:30px}
-.name .mark i{position:absolute;display:block}
+.name{position:relative;font-weight:500;
+  font-size:38px;line-height:1;margin-bottom:16px}
 .tagline{font-size:14px;margin-bottom:10px}
 .blurb{font-size:13px;line-height:1.5;color:var(--muted);max-width:268px}
 hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
 
 .nav{list-style:none;max-width:268px}
 .nav a{display:flex;justify-content:space-between;align-items:center;
-  padding:7px 0;font-size:13px;color:var(--ink);text-decoration:none}
-.nav a .num{margin-right:8px}
+  height:30px;padding:0;font-size:13px;color:var(--ink);text-decoration:none}
+.nav a{position:relative}
 .nav a .arrow{transition:transform .2s ease}
 .nav a:hover .arrow{transform:translateX(3px)}
 .nav a:hover .label{text-decoration:underline;text-underline-offset:3px}
@@ -56,9 +50,16 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
 .icon-btn:hover{background:var(--brown);border-color:var(--brown);color:var(--cream);transform:translateY(-1px)}
 .icon-btn:focus-visible,.nav a:focus-visible,.card:focus-visible{outline:2px solid var(--magenta);outline-offset:3px}
 
-.cluster{position:relative;width:170px;height:170px;margin-top:auto}
-.cluster i{position:absolute;display:block;opacity:0;transform:translateY(-40px)}
-.cluster.go i{animation:drop .6s cubic-bezier(.3,1.4,.5,1) forwards}
+/* square strip down the left edge */
+.strip{position:absolute;left:0;top:0;bottom:0;width:30px;pointer-events:none;z-index:1}
+.strip i{opacity:0;transform:translateY(-12px)}
+.strip.go i{animation:drop .5s cubic-bezier(.3,1.4,.5,1) forwards}
+/* nav squares sit in the strip, pressed in until hovered */
+.nav-sq{position:absolute;left:-52px;top:0;width:30px;height:30px;pointer-events:none;z-index:2;
+  transition:transform .12s ease-in}
+.nav-sq .circ{left:0;top:0}
+.nav a:hover .nav-sq,.nav a:focus-visible .nav-sq{z-index:3;animation:release .42s cubic-bezier(.3,1.6,.45,1) forwards}
+@keyframes release{0%{transform:scale(1)}18%{transform:scale(.9)}100%{transform:scale(1.18)}}
 @keyframes drop{to{opacity:1;transform:none}}
 
 /* nested circles */
@@ -80,16 +81,15 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
   background:linear-gradient(to top,rgba(58,38,32,.6),transparent);
   opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
 .card:hover .meta,.card:focus-visible .meta{opacity:1;transform:none}
-.meta h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px;line-height:1.1}
+.meta h3{font-weight:500;font-size:22px;line-height:1.1}
 .meta p{font-size:12px;opacity:.9;margin-top:3px}
 
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 
 @media (max-width:900px){
   .page{grid-template-columns:1fr;height:auto;overflow:visible}
-  .sidebar{height:auto;padding:56px 24px 24px 36px}
+  .sidebar{height:auto;padding:56px 24px 24px 52px}
   .nav,hr,.blurb{max-width:none}
-  .cluster{margin-top:56px}
   .work{height:auto;overflow:visible;padding:24px 16px 32px}
   .grid{grid-template-columns:1fr;grid-template-rows:none}
   .card,.card.tall,.card.wide{grid-column:auto;grid-row:auto;aspect-ratio:16/10}
@@ -97,8 +97,9 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
   .location{top:20px;right:20px}
 }
 @media (prefers-reduced-motion:reduce){
-  .cluster i{opacity:1;transform:none}
-  .cluster.go i{animation:none}
+  .strip i{opacity:1;transform:none}
+  .strip.go i{animation:none}
+  .nav-sq,.nav a:hover .nav-sq{transition:none;animation:none}
 }
 </style>
 </head>
@@ -106,15 +107,15 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
 <div class="page">
 
   <aside class="sidebar">
-    <h1 class="name"><span class="mark" aria-hidden="true"></span>Mila Scholz</h1>
+    <h1 class="name">Mila Scholz</h1>
     <p class="tagline">Product designer who builds the thing</p>
     <p class="blurb">Mechatronics + AI engineering at Western. I design across web, product and brand, and I like it best when the hardware works too.</p>
     <hr>
     <nav>
       <ul class="nav">
-        <li><a href="#work"><span><span class="num">01.</span><span class="label">Work</span></span><span class="arrow">→</span></a></li>
-        <li><a href="https://milascholz.github.io/portfolio/fun/"><span><span class="num">02.</span><span class="label">Play</span></span><span class="arrow">→</span></a></li>
-        <li><a href="https://milascholz.github.io/portfolio/about/"><span><span class="num">03.</span><span class="label">About me</span></span><span class="arrow">→</span></a></li>
+        <li><a href="#work"><span class="nav-sq" aria-hidden="true"></span><span class="label">Work</span><span class="arrow">→</span></a></li>
+        <li><a href="https://milascholz.github.io/portfolio/fun/"><span class="nav-sq" aria-hidden="true"></span><span class="label">Play</span><span class="arrow">→</span></a></li>
+        <li><a href="https://milascholz.github.io/portfolio/about/"><span class="nav-sq" aria-hidden="true"></span><span class="label">About me</span><span class="arrow">→</span></a></li>
       </ul>
     </nav>
 
@@ -130,7 +131,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
       </a>
     </div>
 
-    <div class="cluster" aria-hidden="true"></div>
+    <div class="strip" aria-hidden="true"></div>
   </aside>
 
   <main class="work" id="work">
@@ -196,26 +197,32 @@ function circleEl(combo,size,squash=1,rot=0){
   return wrap;
 }
 
-//name mark
-const mark=document.querySelector(".mark");
-[[COMBOS[7],11,11,0],[COMBOS[3],15,0,13]].forEach(([c,s,x,y])=>{
-  const el=circleEl(c,s);el.style.left=x+"px";el.style.top=y+"px";mark.appendChild(el);
-});
+//nav squares, one per page link
+const SQ=30,navSq=[...document.querySelectorAll(".nav-sq")];
+const NAV_COMBOS=[COMBOS[1],COMBOS[3],COMBOS[6]];
+navSq.forEach((n,i)=>{const el=circleEl(NAV_COMBOS[i],SQ);n.appendChild(el);});
 
-//bottom-left cluster [combo index, size, x, y]
-const CLUSTER=[
-  [8,9,22,0],[1,22,28,30],[9,9,4,46],[0,24,8,66],[8,8,56,84],
-  [5,24,0,100],[4,22,30,104],[2,22,62,108],[10,9,16,126],[8,10,140,118],
-  [6,24,6,138],[9,9,34,144],[3,24,46,136],[7,22,100,138],[0,9,90,156]
-];
-const cluster=document.querySelector(".cluster");
-CLUSTER.forEach(([ci,s,x,y],i)=>{
-  const el=circleEl(COMBOS[ci],s);
-  el.style.left=x+"px";el.style.top=y+"px";
-  el.style.animationDelay=(CLUSTER.length-i)*55+"ms";
-  cluster.appendChild(el);
-});
-requestAnimationFrame(()=>cluster.classList.add("go"));
+//strip of squares down the sidebar, lined up with the nav rows
+const strip=document.querySelector(".strip"),sidebar=document.querySelector(".sidebar");
+function buildStrip(animate){
+  strip.innerHTML="";
+  const sb=sidebar.getBoundingClientRect();
+  const ys=navSq.map(n=>{const r=n.getBoundingClientRect();return r.top+r.height/2-sb.top;});
+  const pitch=ys[1]-ys[0],h=sidebar.offsetHeight;
+  const kMin=-Math.ceil(ys[0]/pitch),kMax=Math.ceil((h-ys[0])/pitch);
+  let n=0;
+  for(let k=kMin;k<=kMax;k++){
+    if(k>=0&&k<navSq.length)continue;
+    const el=circleEl(COMBOS[((k%COMBOS.length)+COMBOS.length)%COMBOS.length],SQ);
+    el.style.left="0px";
+    el.style.top=(ys[0]+k*pitch-SQ/2)+"px";
+    el.style.animationDelay=(n++)*28+"ms";
+    strip.appendChild(el);
+  }
+  if(animate)requestAnimationFrame(()=>strip.classList.add("go"));
+}
+buildStrip(true);
+let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(()=>buildStrip(false),120);});
 
 //hover to play project videos
 document.querySelectorAll(".card[data-video]").forEach(card=>{
