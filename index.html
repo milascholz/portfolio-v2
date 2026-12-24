@@ -59,7 +59,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 18px;max-width:268px}
   transition:transform .12s ease-in}
 .nav-sq .circ{left:0;top:0}
 .nav a:hover .nav-sq,.nav a:focus-visible .nav-sq{z-index:3;animation:release .42s cubic-bezier(.3,1.6,.45,1) forwards}
-@keyframes release{0%{transform:scale(1)}18%{transform:scale(.9)}100%{transform:scale(1.18)}}
+.nav-sq{transform-origin:left center}@keyframes release{0%{transform:scaleX(1)}18%{transform:scaleX(.88)}100%{transform:scaleX(1.45)}}
 @keyframes drop{to{opacity:1;transform:none}}
 
 /* nested circles */
